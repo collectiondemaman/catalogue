@@ -2,10 +2,6 @@
   "calendarValid": true,
   "blocked": [
     {
-      "start": "2026-11-28",
-      "end": "2026-11-29"
-    },
-    {
       "start": "2026-12-01",
       "end": "2026-12-08"
     },
@@ -30,6 +26,6 @@
       "end": "2027-05-28"
     }
   ],
-  "eventCount": 7,
-  "refreshedAt": "2026-11-27T13:50:35Z"
+  "eventCount": 6,
+  "refreshedAt": "2026-12-01T12:13:01Z"
 }
