@@ -2282,6 +2282,11 @@
       "statusCode": 302
     },
     {
+      "source": "/en/p/1092881055899.html",
+      "destination": "/en/sold.html#item-1092881055899",
+      "statusCode": 302
+    },
+    {
       "source": "/en/p/1093049554376.html",
       "destination": "/en/sold.html#item-1093049554376",
       "statusCode": 302
