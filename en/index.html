@@ -142,8 +142,8 @@
 
 </style>
 <style>
-body.catalogue-editorial{background:#f8f6f1;color:#302b25;--border:#ddd6ca;--muted:#756b60;--radius:0px;}
-.catalogue-editorial .catalogue-home-header{background:#f8f6f1f5;border-bottom:1px solid #ded7ca;}
+body.catalogue-editorial{background:#ffffff;color:#302b25;--border:#eeeeee;--muted:#555555;--radius:0px;}
+.catalogue-editorial .catalogue-home-header{background:#ffffff;border-bottom:1px solid #eeeeee;}
 .catalogue-editorial .catalogue-home-header .bar{max-width:1440px;padding:18px 32px!important;gap:22px;}
 .catalogue-editorial .brand{font-family:Georgia,'Times New Roman',serif;font-size:23px;font-weight:400;letter-spacing:-.7px;}
 .catalogue-editorial .brand-block .hint{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;}
@@ -151,14 +151,14 @@ body.catalogue-editorial{background:#f8f6f1;color:#302b25;--border:#ddd6ca;--mut
 .catalogue-editorial #q{border:0;border-bottom:1px solid #bcb2a4;border-radius:0;background:transparent;color:#302b25;}
 .catalogue-editorial #q:focus{outline:2px solid #9a8b77;outline-offset:2px;}
 .catalogue-editorial .wrap{max-width:1440px;padding:0 32px 48px;}
-.editorial-intro{text-align:center;padding:46px 12px 38px;border-bottom:1px solid #ded7ca;}
+.editorial-intro{text-align:center;padding:46px 12px 38px;border-bottom:1px solid #eeeeee;}
 .editorial-kicker{font-size:10px;letter-spacing:3px;color:#786957;}
 .editorial-intro h1{font:400 clamp(32px,5vw,58px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-1.6px;margin:12px 0;}
 .editorial-intro p{font-size:14px;line-height:1.6;color:#756b60;max-width:540px;margin:0 auto;}
-.catalogue-editorial .category-panel,.catalogue-editorial .tags{background:#f8f6f1;}
-.catalogue-editorial .category-panel{border-bottom:1px solid #ded7ca;}
-.catalogue-editorial .tags{justify-content:center;gap:8px 18px;margin:0;padding:13px 0;}
-.catalogue-editorial .tagbtn{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#756b60;padding:8px 0;font-size:12px;}
+.catalogue-editorial .category-panel,.catalogue-editorial .tags{background:#ffffff;}
+.catalogue-editorial .category-panel{border-bottom:1px solid #eeeeee;}
+.catalogue-editorial .tags{justify-content:center;gap:10px 28px;margin:0;padding:13px 0;}
+.catalogue-editorial .tagbtn{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#444;padding:8px 0;font-size:15px;}
 .catalogue-editorial .tagbtn.active{border-bottom-color:#302b25;color:#302b25;font-weight:600;}
 .catalogue-editorial .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;margin-top:24px;}
 .catalogue-editorial .grid .card{width:auto;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;}
@@ -169,11 +169,11 @@ body.catalogue-editorial{background:#f8f6f1;color:#302b25;--border:#ddd6ca;--mut
 .catalogue-editorial .grid .t{font:400 17px/1.35 Georgia,'Times New Roman',serif;min-height:2.7em;}
 .catalogue-editorial .grid .p{font-size:14px;font-weight:500;color:#55483a;}
 .catalogue-editorial .grid .pid{display:none;}
-.catalogue-editorial .grid .card>.fav-button{border:0;border-radius:50%;width:36px;height:36px;min-height:36px;padding:0;font-size:0;background:#f8f6f1ed;color:#55483a;}
-.catalogue-editorial .grid .card>.fav-button::before{content:'♡';font-size:23px;}
-.catalogue-editorial .grid .card>.fav-button[aria-pressed=true]::before{content:'♥';}
+.catalogue-editorial .grid .card>.fav-button{border:0;border-radius:50%;width:36px;height:36px;min-height:36px;padding:0;font-size:0;background:#ffffff;color:#55483a;}
+.catalogue-editorial .grid .card>.fav-button::before{content:none;}
+.catalogue-editorial .grid .card>.fav-button[aria-pressed=true]::before{content:none;}
 @media(max-width:1050px){.catalogue-editorial .grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-@media(max-width:820px){.catalogue-editorial .catalogue-home-header .bar{padding:12px 16px!important;gap:8px;}.catalogue-editorial .catalogue-home-header .brand{font-size:clamp(13px,3.8vw,20px);}.catalogue-editorial .wrap{padding:0 14px 32px;}.editorial-intro{padding:30px 6px 26px;}.catalogue-editorial .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;}.catalogue-editorial .grid .t{font-size:15px;}.catalogue-editorial .category-panel{border:0;border-bottom:1px solid #ded7ca;border-radius:0;}.catalogue-editorial .tags{justify-content:flex-start;}}
+@media(max-width:820px){.catalogue-editorial .catalogue-home-header .bar{padding:12px 16px!important;gap:8px;}.catalogue-editorial .catalogue-home-header .brand{font-size:clamp(13px,3.8vw,20px);}.catalogue-editorial .wrap{padding:0 14px 32px;}.editorial-intro{padding:30px 6px 26px;}.catalogue-editorial .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;}.catalogue-editorial .grid .t{font-size:15px;}.catalogue-editorial .category-panel{border:0;border-bottom:1px solid #eeeeee;border-radius:0;}.catalogue-editorial .tags{justify-content:flex-start;}}
 @media(prefers-reduced-motion:reduce){.catalogue-editorial .grid .img img{transition:none;}}
 </style>
 <meta property="og:title" content="Available Catalogue | Collection de Maman">
@@ -245,7 +245,7 @@ body.catalogue-editorial{background:#f8f6f1;color:#302b25;--border:#ddd6ca;--mut
     <input id="q" type="search" placeholder="Search the collection" />
   </div>
 </header>
-<dialog id="homeMenu"><button onclick="this.closest('dialog').close()" aria-label="Close">×</button><nav><a href="/en/">The Collection</a><a href="/en/favorites.html">Saved Pieces</a><a href="/en/about.html">About Us</a><a href="https://stay.collectiondemaman.com/">Stay in Paris</a><a href="https://ig.me/m/collection.de.maman">Instagram</a><a href="https://wa.me/33648326911">WhatsApp</a><a href="mailto:hello@collectiondemaman.com">Email</a><a href="/en/sold.html">Sold</a></nav></dialog>
+<dialog id="homeMenu"><button onclick="this.closest('dialog').close()" aria-label="Close">×</button><nav><a href="/en/">The Collection</a><a href="/en/favorites.html">Saved Pieces</a><a href="/en/about.html">About Us</a><a href="https://stay.collectiondemaman.com/">Stay in Paris</a><a href="https://ig.me/m/collection.de.maman">Instagram</a><a href="https://wa.me/33648326911">WhatsApp</a><a href="mailto:hello@collectiondemaman.com">Email</a></nav></dialog>
 <nav class="mobile-nav"><a href="/en/">Home</a><button onclick="const p=document.getElementById('categoryPanel');p.open=!p.open;window.scrollTo(0,0)">Categories</button><a href="/en/favorites.html">Saved</a><button onclick="document.getElementById('homeMenu').showModal()">Contact</button></nav>
 <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 <style>
@@ -520,11 +520,10 @@ function syncTagActive(){
 }
 
 function buildTags(){
-  const soldLink = document.getElementById('soldCategory');
   tagsBar.innerHTML = '';
   const allBtn = document.createElement('div');
   allBtn.className='tagbtn';
-  allBtn.textContent = `All (${ITEMS.length})`;
+  allBtn.textContent = 'All Pieces';
   allBtn.onclick=()=>{
     selectedTag='';
     closeCategoryPanel();
@@ -538,7 +537,7 @@ function buildTags(){
     const b = document.createElement('div');
     b.className='tagbtn';
     b.dataset.tag=t.name;
-    b.textContent = `${t.name} (${t.count})`;
+    b.textContent = t.name;
     b.onclick=()=>{
       selectedTag = (selectedTag===t.name)?'':t.name;
       closeCategoryPanel();
@@ -547,9 +546,7 @@ function buildTags(){
       updateUrl();
     };
     tagsBar.appendChild(b);
-    if (soldLink && t.name === 'Table Art') tagsBar.appendChild(soldLink);
   });
-  if (soldLink && !soldLink.isConnected) tagsBar.appendChild(soldLink);
   syncTagActive();
 }
 
@@ -611,6 +608,9 @@ header .bar{padding-right:100px!important}.fav-button{min-height:44px;padding:10
   header.catalogue-home-header .bar .fav-link{position:static;grid-column:3;grid-row:2;display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:42px;padding:8px 10px;box-sizing:border-box;white-space:nowrap;margin:0;}
 }
 @media(max-width:360px){header.catalogue-home-header .bar,header.catalogue-home-header .bar:has(.stay-nav-link){gap:7px 5px;}header.catalogue-home-header .bar .about-link{font-size:11px;padding:5px 0;}header.catalogue-home-header .brand{font-size:12px;}}
+header.catalogue-home-header .bar .fav-link{position:static!important;display:inline-flex!important;justify-content:center;align-items:center;color:#222;background:white;border:0;padding:0;min-height:32px}
+body:has(.catalogue-home-header) #grid .fav-button{font-size:0!important;background:white!important;color:#222!important}
+body:has(.catalogue-home-header) #grid .fav-button::before{content:none!important}
 </style>
 <a class="fav-link" href="/en/favorites.html" aria-label="View favorites">♡ <span id="fav-count">0</span></a>
 <script>
@@ -657,10 +657,10 @@ window.addEventListener('pageshow',refreshFavorites);
 window.addEventListener('focus',refreshFavorites);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshFavorites();});
 
-function enhance(){document.querySelectorAll('.card[data-pid]').forEach(el=>{if(el.querySelector('[data-favorite-pid]'))return;const pid=el.dataset.pid;el.append(button(catalogue.get(pid)||{pid,title:el.querySelector('.t')?.textContent||pid}));});const p=document.getElementById('pid_text');if(p&&!document.querySelector('.product-info [data-favorite-pid]'))p.closest('.product-info').querySelector('h1').after(button({pid:p.textContent.trim(),title:document.querySelector('h1').textContent}));paint();}
+function enhance(){document.querySelectorAll('.card[data-pid]').forEach(el=>{if(el.querySelector('[data-favorite-pid]'))return;const pid=el.dataset.pid;el.append(button(catalogue.get(pid)||{pid,title:el.querySelector('.t')?.textContent||pid,cover_thumb:el.querySelector('img')?.getAttribute('src')?.split('/').pop()||''}));});const p=document.getElementById('pid_text');if(p&&!document.querySelector('.product-info [data-favorite-pid]'))p.closest('.product-info').querySelector('h1').after(button({pid:p.textContent.trim(),title:document.querySelector('h1').textContent}));paint();}
 const host=document.getElementById('favorites-list');
-function render(){if(!host)return;host.replaceChildren();if(!ready){host.textContent='Loading current availability…';return;}if(!saved.length){host.textContent='Your favorites list is empty. Tap a heart in the catalogue to save a piece.';return;}saved.forEach(old=>{const item=catalogue.get(old.pid),r=document.createElement('div');r.className='fav-row';const info=document.createElement('div');info.className='fav-info';const title=document.createElement(item?'a':'span');title.textContent=(item||old).title;if(item)title.href='/en/p/'+encodeURIComponent(item.pid)+'.html';info.append(title);const status=document.createElement('div');status.className='fav-status';const idLabel=document.createElement('span');idLabel.className='fav-id';idLabel.textContent='ID: '+old.pid+' · ';status.append(idLabel,document.createTextNode(item?'Available':'No longer available'));info.append(status);if(item?.cover_thumb){const img=document.createElement('img');img.src='/en/thumb/'+encodeURIComponent(item.cover_thumb);img.alt='';img.loading='lazy';r.append(img);}r.append(info);const remove=document.createElement('button');remove.type='button';remove.className='fav-button';remove.textContent='Remove';remove.onclick=()=>{read();saved=saved.filter(x=>x.pid!==old.pid);persist();};r.append(remove);host.append(r);});}
-function enquiry(){if(!ready){message('Please wait until availability has loaded.');return null;}const list=saved.map(x=>catalogue.get(x.pid)).filter(Boolean);if(!list.length){message('Save an available item before sending an enquiry.');return null;}return 'Hello,\n\nI am interested in these pieces:\n\n'+list.map((x,i)=>(i+1)+'. '+x.title+'\nItem ID: '+x.pid+'\n'+new URL('/en/p/'+encodeURIComponent(x.pid)+'.html',location.origin).href).join('\n\n')+'\n\nPlease confirm availability and shipping cost.\nDelivery country / postcode: \n\nThank you.';}
+function render(){if(!host)return;host.replaceChildren();if(!ready){host.textContent='Loading current availability…';return;}if(!saved.length){host.textContent='Your favorites list is empty. Tap a heart in the catalogue to save a piece.';return;}saved.forEach(old=>{const record=catalogue.get(old.pid),item=record?.status==='sold'?null:record,r=document.createElement('div');r.className='fav-row';const info=document.createElement('div');info.className='fav-info';const title=document.createElement(item?'a':'span');title.textContent=(record?.title||old.title);if(item)title.href='/en/p/'+encodeURIComponent(item.pid)+'.html';info.append(title);const status=document.createElement('div');status.className='fav-status';const idLabel=document.createElement('span');idLabel.className='fav-id';idLabel.textContent='ID: '+old.pid+' · ';status.append(idLabel,document.createTextNode(item?'Available':record?.status==='sold'?'SOLD':'Unavailable'));info.append(status);const cover=record?.cover_thumb||old.cover_thumb;if(cover){const img=document.createElement('img');img.src='/en/thumb/'+encodeURIComponent(cover);img.alt='';img.loading='lazy';r.append(img);}r.append(info);const remove=document.createElement('button');remove.type='button';remove.className='fav-button';remove.textContent='Remove';remove.onclick=()=>{read();saved=saved.filter(x=>x.pid!==old.pid);persist();};r.append(remove);host.append(r);});}
+function enquiry(){if(!ready){message('Please wait until availability has loaded.');return null;}const list=saved.map(x=>catalogue.get(x.pid)).filter(x=>x&&x.status!=='sold');if(!list.length){message('Save an available item before sending an enquiry.');return null;}return 'Hello,\n\nI am interested in these pieces:\n\n'+list.map((x,i)=>(i+1)+'. '+x.title+'\nItem ID: '+x.pid+'\n'+new URL('/en/p/'+encodeURIComponent(x.pid)+'.html',location.origin).href).join('\n\n')+'\n\nPlease confirm availability and shipping cost.\nDelivery country / postcode: \n\nThank you.';}
 for(const mode of ['whatsapp','email','copy']){const b=document.getElementById('fav-'+mode);if(b)b.onclick=async()=>{const text=enquiry();if(!text)return;if(mode==='copy'){try{await navigator.clipboard.writeText(text);message('Enquiry copied.');}catch(e){const t=document.createElement('textarea');t.value=text;host.before(t);t.select();message('Copy the enquiry from the text box.');}}else if(mode==='whatsapp')window.open('https://wa.me/33648326911?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');else location.href='mailto:hello@collectiondemaman.com?subject='+encodeURIComponent('Enquiry about my favorite pieces')+'&body='+encodeURIComponent(text);};}
 read();new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches?.('.card')||n.querySelector?.('.card')))))enhance();}).observe(document.body,{childList:true,subtree:true});enhance();
 fetch('/en/favorites-catalogue.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(items=>{if(!Array.isArray(items))throw Error('Invalid catalogue');items.forEach(x=>catalogue.set(String(x.pid),x));ready=true;enhance();}).catch(()=>{if(host)host.textContent='Availability could not be loaded. Please reload this page to try again. Your saved favorites are kept.';message('Current availability could not be checked. Batch enquiries are disabled until you reload successfully.');});
