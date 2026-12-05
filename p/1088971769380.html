@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>法国中古陶罐
-整体品相良好，适合做家居摆件，也可用于插干花或单独陈设。</title>
+<title>法国中古陶罐</title>
 <style>
   :root { --bg:#fff; --text:#111; --muted:#666; --border:#eee; --radius:16px; --header-h:56px; }
   *{ box-sizing:border-box; } html{ -webkit-text-size-adjust:100%; }
@@ -100,14 +99,14 @@
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
-<header>
+<header class="cn-detail-header">
   <div class="bar">
     <a class="back" id="backLink" href="../index.html">返回</a>
-    <input id="q" type="search" placeholder="搜索…（回到目录）" />
+    <div class="cn-detail-brand"><strong>布丁妈中古</strong><small>Collection de Maman</small></div><div id="cnDetailActions"></div>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap cn-detail-wrap">
   <div class="product-layout">
     <section class="gallery" aria-label="商品图片">
       <div class="thumb-list"><button class="thumb-btn active" type="button" data-full="../detail/1088971769380-01-d1cf04527c.webp" aria-label="查看第 1 张图片"><img loading="lazy" decoding="async" src="../thumb/1088971769380-01-d1cf04527c.webp" alt=""></button>
@@ -121,15 +120,12 @@
     </section>
 
     <section class="product-info">
-      <h1 class="product-title">法国中古陶罐
-整体品相良好，适合做家居摆件，也可用于插干花或单独陈设。</h1>
-      <div class="hint">产品编号：<span id="pid_text">1088971769380</span></div>
+      <h1 class="product-title">法国中古陶罐</h1>
       <div class="price-large">980.0 ¥</div>
+      <div class="hint">产品编号：<span id="pid_text">1088971769380</span></div>
 
       <button class="cn-desktop-enquiry" type="button" id="desktopEnquiryBtn">复制商品信息 · 微信咨询</button>
-      <div class="desc">法国中古陶罐
-
-整体品相良好，适合做家居摆件，也可用于插干花或单独陈设。
+      <div class="desc">整体品相良好，适合做家居摆件，也可用于插干花或单独陈设。
 高度27cm，比例比较合适，摆在餐边柜、玄关或书架上都很自然。
 目前品相良好，具体状态如原文所示。
 
@@ -148,7 +144,7 @@
   </div>
 
   <div class="trust-strip">
-    <div class="trust-item"><div class="trust-icon">▣</div><div class="trust-title">全球发货</div><div class="trust-text">可根据目的地提供运输报价。</div></div>
+    <div class="trust-item"><div class="trust-icon">▣</div><div class="trust-title">包邮包税</div><div class="trust-text">商品价格已包含运费及关税。</div></div>
     <div class="trust-item"><div class="trust-icon">♢</div><div class="trust-title">安全包装</div><div class="trust-text">针对中古器物进行细致加固包装。</div></div>
     <div class="trust-item"><div class="trust-icon">◷</div><div class="trust-title">中古唯一</div><div class="trust-text">请下单前仔细查看图片与品相说明。</div></div>
     <div class="trust-item"><div class="trust-icon">▢</div><div class="trust-title">欢迎咨询</div><div class="trust-text">需要补充图片或细节可随时联系。</div></div>
@@ -248,16 +244,6 @@ function fallbackCopy(text, onDone){
   }
 }
 
-document.getElementById('q').addEventListener('keydown', (e)=>{
-  if(e.key==='Enter'){
-    const v=(e.target.value||'').trim();
-    const p = new URLSearchParams();
-    if (curTag) p.set('tag', curTag);
-    if (v) p.set('q', v);
-    const qs = p.toString();
-    location.href = qs ? `../index.html?${qs}` : '../index.html';
-  }
-});
 </script>
 
 
@@ -277,6 +263,9 @@ const favoriteLink = document.querySelector('.fav-link');
 const sourcingLink = document.querySelector('.sourcing-link');
 if (document.getElementById("cnActions")) {
   document.getElementById("cnActions").append(sourcingLink,favoriteLink);
+} else if (document.getElementById("cnDetailActions")) {
+  document.getElementById("cnDetailActions").append(favoriteLink);
+  sourcingLink.remove();
 } else if (toolbar && favoriteLink) {
   const links = [sourcingLink, favoriteLink].filter(Boolean);
   const markers = links.map(link => {
@@ -325,6 +314,22 @@ fetch('/favorites-catalogue-cn.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw
 <style>
 :root{--radius:0px;--border:#e5e5e5}html{overflow-anchor:none}header{background:#fff;backdrop-filter:none}.wrap,.bar{max-width:1440px}.card{border:0;border-radius:0;box-shadow:none}.img{aspect-ratio:3/4;background:#f6f6f6}.meta{padding:9px 0 16px}.p,.price-large{color:#111;font-weight:600}.pid{margin:0;font-size:10px;overflow-wrap:anywhere}.row{gap:5px;flex-wrap:wrap}.t{font-size:14px;line-height:1.5;min-height:3em}.grid{gap:18px}.card>.fav-button{border:0;border-radius:50%;width:36px;height:36px;min-height:36px;padding:0;font-size:23px;color:#111;background:#fff}.card>.fav-button[aria-pressed=true]{background:#fff;color:#111}.cn-home-header .bar{padding:14px 20px!important;display:grid;grid-template-columns:1fr 1.5fr 1fr auto;gap:16px;align-items:center}.cn-brand{text-align:center}.cn-brand .brand{font-size:24px;font-weight:500;letter-spacing:3px}.cn-brand-en{font-family:Georgia,serif;font-size:14px;letter-spacing:.7px}.cn-menu,#menuClose{border:0;background:white;font-size:24px;cursor:pointer;width:40px;height:40px}.cn-search{display:flex;align-items:center;border-bottom:1px solid #aaa;gap:8px}.cn-search input{width:100%;min-width:0;border:0;border-radius:0;padding:10px 0}.cn-categories{border-top:1px solid #eee;max-width:1440px;margin:auto}.cn-categories .tags{position:static;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:0;padding:8px 12px;background:white;backdrop-filter:none}.tagbtn{border:0;border-radius:0;font-size:13px;padding:7px 3px;color:#555}.tagbtn.active{border-bottom:1px solid #111;color:#111;font-weight:600}.cn-list-heading{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.cn-home-wrap{padding-top:12px}#cnActions{display:flex;align-items:center;gap:12px;justify-content:flex-end}#cnActions a{position:static;border:0;border-radius:0;padding:8px 0;min-height:36px;color:#111;white-space:nowrap;font-size:14px}#cnShade{position:fixed;inset:0;background:#0006;z-index:110}#cnDrawer{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);background:white;z-index:111;padding:20px 24px;overflow:auto}#cnDrawer h2{font-weight:500;margin-bottom:4px}#cnDrawer a,#cnDrawer summary,#cnMenuTags button{display:block;padding:12px 0;cursor:pointer}#cnMenuTags button{border:0;background:white;text-align:left;width:100%;padding-left:16px;font-size:14px}#cnDrawer details{border-top:1px solid #ddd;margin-top:24px}#cnDrawer summary{display:list-item}.cn-connect{border-top:1px solid #ddd;margin-top:20px;padding-top:20px}.cn-connect button{background:white;border:1px solid #aaa;padding:9px 14px}.main-photo,.thumb-btn,.trust-strip{border-radius:0}.main-photo{background:#f7f7f7}.product-title{font-weight:500}.desc{border-top:1px solid #ddd;padding-top:18px}.mobile-enquiry-btn{border-radius:0}.mobile-enquiry-bar{box-shadow:none}.fav-button{color:#111;border-radius:0}.fav-button[aria-pressed=true]{background:#eee}
 @media(max-width:820px){body{padding-bottom:0}body:has(.mobile-enquiry-bar){padding-bottom:82px}.cn-home-header .bar{grid-template-columns:40px 1fr auto;gap:6px;padding:10px 12px!important}.cn-brand .brand{font-size:21px}.cn-brand-en{font-size:12px}.cn-search{grid-row:2;grid-column:1/-1}.cn-categories .tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 5px;padding:5px 8px}.tagbtn{font-size:11px;white-space:normal;padding:5px 0}.cn-home-wrap{padding:8px 10px 30px}.grid{gap:12px}.t{font-size:13px}.pid{font-size:9px}#cnActions .sourcing-link{display:none}#cnActions .fav-link{font-size:17px}.main-photo,.main-photo img{max-height:44vh}.main-photo img{width:100%;object-fit:contain}.cn-list-heading{font-size:13px}}
+</style>
+
+<style>
+#cnDrawer button,#cnDrawer a,#cnDrawer summary{color:#111;-webkit-text-fill-color:currentColor;font-family:inherit;}
+#cnDrawer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:44px}
+#cnDrawer summary::-webkit-details-marker{display:none}
+#cnDrawer summary::after{content:"";width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin-right:5px}
+#cnDrawer details[open] summary::after{transform:rotate(225deg)}
+#cnMenuTags button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:38px;padding:8px 12px;border:0;background:#fff;font-size:14px;line-height:1.35;color:#444}
+#cnMenuTags button small{color:#888;font-size:12px}#cnMenuTags button.active{font-weight:700;color:#111}
+#cnDrawer{overflow-y:auto;overscroll-behavior:contain}#menuClose{color:#111!important}
+.cn-detail-header{background:#fff;backdrop-filter:none}.cn-detail-header .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 12px!important;flex-wrap:nowrap;max-width:1200px}
+.cn-detail-header .back{font-size:14px;justify-self:start;white-space:nowrap}.cn-detail-brand{text-align:center;line-height:1.3}.cn-detail-brand strong{display:block;font-size:16px;font-weight:600}.cn-detail-brand small{display:block;font-size:11px;color:#666;font-family:Georgia,serif}
+#cnDetailActions{justify-self:end}#cnDetailActions .fav-link{position:static;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:0;padding:8px 0;color:#111;background:#fff;min-height:36px}
+.cn-detail-wrap{max-width:1200px}.cn-detail-wrap .main-photo{background:#fff;border-radius:0;min-height:0}.cn-detail-wrap .thumb-btn{border-radius:0;background:#fff}.cn-detail-wrap .product-title{font-size:24px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}.cn-detail-wrap .price-large{color:#111;font-weight:600;margin:8px 0}.cn-detail-wrap .desc{font-size:15px;line-height:1.85;overflow-wrap:anywhere}.cn-detail-wrap .product-info>.fav-button{color:#111;border-radius:0;background:#fff;margin:4px 0 8px;min-height:36px;padding:6px 12px}.cn-detail-wrap .trust-strip{border-radius:0}.cn-detail-wrap .trust-icon{color:#555}
+@media(max-width:820px){.cn-detail-wrap{padding:10px 12px 90px}.cn-detail-wrap .gallery{gap:8px}.cn-detail-wrap .main-photo{height:42vh;max-height:42vh}.cn-detail-wrap .main-photo img{width:100%;height:100%;max-height:42vh;object-fit:contain}.cn-detail-wrap .thumb-list{gap:7px}.cn-detail-wrap .thumb-btn{width:48px;height:48px;flex:0 0 48px}.cn-detail-wrap .product-title{font-size:18px;margin:0 0 6px}.cn-detail-wrap .price-large{font-size:21px}.cn-detail-wrap .desc{margin-top:14px;font-size:14px}.mobile-enquiry-bar{padding:6px 12px calc(6px + env(safe-area-inset-bottom));box-shadow:none;background:#fff}.mobile-enquiry-btn{min-height:42px;border-radius:0;font-size:14px;font-weight:600}}
 </style>
 
 </body>
