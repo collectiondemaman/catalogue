@@ -5,8 +5,8 @@ module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  try{
   store.configured();const op=req.query.op;
-  if(req.method==='POST'&&op==='login'){
-   auth.sameOrigin(req);const value=auth.login(req,res,req.body?.password);return res.status(200).json({csrf:auth.csrf(value)});
+  if(req.method==='POST'&&op==='enter'){
+   auth.sameOrigin(req);const value=auth.enter(req,res,req.body?.key);return res.status(200).json({csrf:auth.csrf(value)});
   }
   const value=auth.session(req);
   if(req.method==='GET'&&op==='state'){

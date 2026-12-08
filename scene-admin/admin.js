@@ -1,17 +1,18 @@
 'use strict';
 const $=id=>document.getElementById(id);
+const entryKey=new URLSearchParams(location.hash.slice(1)).get('key')||'';
 let state={drafts:[],published:[]},revision=null,csrf='',current=null,active=-1,products=[],busy=false,dirty=false,localImage='';
-const errors={ADMIN_NOT_CONFIGURED:'后台还没有完成配置，请先在 Vercel 配置管理密码和 GitHub 令牌。',LOGIN_FAILED:'密码不正确。',LOGIN_REQUIRED:'请输入管理密码登录。',LOGIN_RATE_LIMIT:'尝试次数过多，请十分钟后再试。',REVISION_CONFLICT:'其他页面已修改场景，请刷新后重新编辑。',GITHUB_STORAGE_UNAVAILABLE:'暂时无法访问存储，请检查 GitHub 令牌权限或稍后重试。',STORAGE_DECRYPT_FAILED:'无法解密已有数据。请恢复原管理密码，不要重新初始化。',WITHDRAW_FIRST:'请先撤回，再删除草稿。',INITIALIZE_FIRST:'请先点击初始化场景草稿。',IMAGE_TOO_LARGE_OR_INVALID:'图片不符合要求，请换一张较小的图片。'};
+const errors={ADMIN_NOT_CONFIGURED:'后台首次配置尚未完成，请先完成服务配置。',LOGIN_FAILED:'专属管理链接无效。',LOGIN_REQUIRED:'请使用你的专属管理链接打开。',LOGIN_RATE_LIMIT:'尝试次数过多，请十分钟后再试。',REVISION_CONFLICT:'其他页面已修改场景，请刷新后重新编辑。',GITHUB_STORAGE_UNAVAILABLE:'暂时无法访问存储，请检查 GitHub 令牌权限或稍后重试。',STORAGE_DECRYPT_FAILED:'无法解密已有数据。请恢复原加密配置，不要重新初始化。',WITHDRAW_FIRST:'请先撤回，再删除草稿。',INITIALIZE_FIRST:'请先点击初始化场景草稿。',IMAGE_TOO_LARGE_OR_INVALID:'图片不符合要求，请换一张较小的图片。'};
 function message(text){$('message').textContent=text;}
 async function api(op,body){
  const r=await fetch('/api/scene-admin?op='+op,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json','X-Scene-CSRF':csrf},body:body===undefined?undefined:JSON.stringify(body)});
  let data;try{data=await r.json();}catch(_){throw Error('服务器暂时不可用，请稍后重试。');}
- if(!r.ok){if(r.status===401){$('login').hidden=false;$('app').hidden=true;$('logout').hidden=true;}throw Error(errors[data.error]||'操作失败：'+(data.error||r.status));}
+ if(!r.ok){if(r.status===401){$('entry-notice').hidden=false;$('app').hidden=true;$('logout').hidden=true;}throw Error(errors[data.error]||'操作失败：'+(data.error||r.status));}
  if(data.csrf)csrf=data.csrf;return data;
 }
 async function run(fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn();}catch(e){message(e.message);}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}}
 function adopt(data){state=data.state;revision=data.revision;$('initialize').hidden=!!revision;render();}
-async function load(){adopt(await api('state'));$('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;message('');}
+async function load(){adopt(await api('state'));$('entry-notice').hidden=true;$('app').hidden=false;$('logout').hidden=false;message('');}
 function button(text,fn,cls='secondary'){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;b.onclick=fn;return b;}
 function render(){
  const host=$('list');host.replaceChildren();
@@ -61,10 +62,9 @@ $('search').oninput=()=>{const q=$('search').value.trim().toLowerCase();$('resul
 $('scene-form').onsubmit=e=>{e.preventDefault();run(async()=>{if(!current)return;Object.assign(current,{id:$('scene-id').value.trim(),title:$('title').value.trim(),description:$('description').value.trim()});if(!current.image||!current.hotspots.length||current.hotspots.some(h=>!/^\d{1,20}$/.test(h.productId)))throw Error('请上传图片，并为每个热点填写商品编号。');adopt(await api('save',{scene:current,revision}));dirty=false;resetImage();$('editor').hidden=true;message('草稿已保存，尚未公开。请预览后点击发布。');});};
 function preview(s){$('preview-title').textContent=s.title;$('preview-description').textContent=s.description;$('preview-image').src=previewUrl(s.image);$('preview-dots').replaceChildren();s.hotspots.forEach((h,i)=>{const d=button(String(i+1),()=>message('关联商品：'+h.productId),'dot');d.style.left=h.x+'%';d.style.top=h.y+'%';$('preview-dots').append(d);});$('preview').showModal();}
 $('close-preview').onclick=()=>$('preview').close();$('new').onclick=()=>edit(null);$('cancel').onclick=()=>{if(dirty&&!confirm('放弃尚未保存的编辑？'))return;dirty=false;resetImage();$('editor').hidden=true;};
-$('login').onsubmit=e=>{e.preventDefault();run(async()=>{const password=$('password').value;$('password').value='';await api('login',{password});await load();});};
-$('logout').onclick=()=>run(async()=>{await api('logout',{});location.reload();});$('reload').onclick=()=>run(async()=>{if(dirty&&!confirm('放弃未保存的修改并刷新？'))return;dirty=false;$('editor').hidden=true;await load();});
+$('logout').onclick=()=>run(async()=>{await api('logout',{});history.replaceState(null,'',location.pathname);location.reload();});$('reload').onclick=()=>run(async()=>{if(dirty&&!confirm('放弃未保存的修改并刷新？'))return;dirty=false;$('editor').hidden=true;await load();});
 $('initialize').onclick=()=>run(async()=>{adopt(await api('init',{}));message('初始场景已载入草稿，预览后可发布。');});
-$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='scenes-text-backup.json';a.click();URL.revokeObjectURL(url);message('已导出文字和热点备份；图片仍加密保存在仓库，修改密码前需另做完整迁移。');};
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='scenes-text-backup.json';a.click();URL.revokeObjectURL(url);message('已导出文字和热点备份；图片仍加密保存在仓库，更换加密配置前需另做完整迁移。');};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 fetch('/miniprogram-catalogue-cn.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(Array.isArray(data))products=data;}).catch(()=>message('商品搜索暂不可用，可以手动填写商品编号。'));
-run(load);
+run(async()=>{if(entryKey){await api('enter',{key:entryKey});await load();}else{await load();}});
