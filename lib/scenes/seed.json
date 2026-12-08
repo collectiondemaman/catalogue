@@ -1,0 +1,40 @@
+{
+  "id": "french-dining",
+  "title": "法式中古餐厅",
+  "description": "一张老木桌、几把中古椅，和一盏温柔的灯。",
+  "image": "",
+  "width": 1050,
+  "height": 1400,
+  "hotspots": [
+    {
+      "id": "painting",
+      "productId": "866380984626",
+      "x": 37,
+      "y": 26
+    },
+    {
+      "id": "lamp",
+      "productId": "1058665402745",
+      "x": 67,
+      "y": 43
+    },
+    {
+      "id": "table",
+      "productId": "1098678000973",
+      "x": 56,
+      "y": 60
+    },
+    {
+      "id": "chair-left",
+      "productId": "1097601089395",
+      "x": 22,
+      "y": 72
+    },
+    {
+      "id": "chair-right",
+      "productId": "1097601089395",
+      "x": 84,
+      "y": 75
+    }
+  ]
+}

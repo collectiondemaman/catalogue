@@ -6881,5 +6881,38 @@
       "destination": "/en/index.html",
       "statusCode": 302
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/miniprogram-scenes.json",
+      "destination": "/api/scenes"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/scene-admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ]
+    }
   ]
 }
