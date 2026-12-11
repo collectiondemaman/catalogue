@@ -141,7 +141,13 @@
   }
 
 </style>
-
+<style>
+.shared-brand{display:block;text-align:center;color:#222;text-decoration:none;min-width:0;white-space:nowrap;}
+.shared-brand-name{display:block;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:500;letter-spacing:0;line-height:normal;}
+.shared-brand-subtitle{display:block;font:italic 13px/1.35 Georgia,serif;letter-spacing:0;color:#756b60;}
+@media(max-width:820px){.shared-brand-name{font-size:clamp(17px,5.1vw,25px)}.shared-brand-subtitle{font-size:clamp(10px,3.2vw,14px)}}
+.space-header{background:#fff!important;border-bottom:1px solid #eee!important;}
+</style>
 <script id="catalogue-analytics">
 (() => {
   if (location.protocol !== 'https:' ||
@@ -199,7 +205,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M47%2013v13h-2c-2-8-7-12-13-12-9%200-15%207-15%2018s6%2018%2015%2018c6%200%2011-3%2015-9l2%201c-4%208-10%2012-19%2012C17%2054%209%2045%209%2032s9-22%2022-22c5%200%209%201%2013%204l1-2z%22%2F%3E%3C%2Fsvg%3E">
 </head>
 <body>
-<header><div class="bar"><a href="/en/">Back to catalogue</a></div></header>
+<header><div class="bar"><a class="shared-brand" href="/en/index.html"><span class="shared-brand-name">Collection de Maman</span><span class="shared-brand-subtitle">Antiques &amp; Vintage Interiors</span></a><a href="/en/">Back to catalogue</a></div></header>
 <main class="wrap"><h1>My favorites</h1><p class="fav-note">No account needed. Favorites are saved in this browser on this device. Unavailable pieces are excluded from enquiries.</p>
 <div id="favorites-list" aria-live="polite"></div><div class="fav-actions"><button id="fav-whatsapp" type="button">Enquire on WhatsApp</button><button id="fav-email" type="button">Enquire by email</button><button id="fav-copy" type="button">Copy enquiry</button></div><p class="fav-note">For a long list, use Copy enquiry and paste it into WhatsApp or email.</p></main>
 <footer style="max-width:72rem;margin:2rem auto;padding:1rem 1.25rem;border-top:1px solid #ccc">

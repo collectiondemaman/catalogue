@@ -69,7 +69,13 @@ h1{font-size:clamp(39px,5.3vw,72px);letter-spacing:-.035em;margin:12px 0 22px}
 .parcel-rates[open] summary{margin-bottom:12px}
 @media(max-width:660px){.shipping-grid{grid-template-columns:1fr}}
 </style>
-
+<style>
+.shared-brand{display:block;text-align:center;color:#222;text-decoration:none;min-width:0;white-space:nowrap;}
+.shared-brand-name{display:block;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:500;letter-spacing:0;line-height:normal;}
+.shared-brand-subtitle{display:block;font:italic 13px/1.35 Georgia,serif;letter-spacing:0;color:#756b60;}
+@media(max-width:820px){.shared-brand-name{font-size:clamp(17px,5.1vw,25px)}.shared-brand-subtitle{font-size:clamp(10px,3.2vw,14px)}}
+.space-header{background:#fff!important;border-bottom:1px solid #eee!important;}
+</style>
 <script id="catalogue-analytics">
 (() => {
   if (location.protocol !== 'https:' ||
@@ -127,7 +133,7 @@ h1{font-size:clamp(39px,5.3vw,72px);letter-spacing:-.035em;margin:12px 0 22px}
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M47%2013v13h-2c-2-8-7-12-13-12-9%200-15%207-15%2018s6%2018%2015%2018c6%200%2011-3%2015-9l2%201c-4%208-10%2012-19%2012C17%2054%209%2045%209%2032s9-22%2022-22c5%200%209%201%2013%204l1-2z%22%2F%3E%3C%2Fsvg%3E">
 </head>
 <body>
-<header><div class="bar"><a href="/en/" class="brand-block"><div class="brand">Collection de Maman</div><div class="hint">French Vintage &amp; Antiques</div></a><a class="home-link" href="/en/">Back to catalogue</a></div></header>
+<header><div class="bar"><a class="shared-brand" href="/en/index.html"><span class="shared-brand-name">Collection de Maman</span><span class="shared-brand-subtitle">Antiques &amp; Vintage Interiors</span></a><a class="home-link" href="/en/">Back to catalogue</a></div></header>
 <main class="wrap">
 <div class="about-hero about-hero--pictured"><section class="intro"><div class="eyebrow">About</div><h1>Every cherished object deserves to be loved again.</h1><p class="lead">A personal collection of vintage and antique pieces found in France, chosen for their beauty, character and the stories they carry.</p><div class="about-actions"><a class="about-primary" href="/en/">Browse the catalogue</a><a class="about-secondary" href="#shipping">View shipping rates</a></div></section><section class="about-carousel" aria-label="Catalogue photo carousel">
 <div class="carousel-slides"></div>
