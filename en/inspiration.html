@@ -204,22 +204,26 @@
 </head>
 <body>
 <style>
-.space-wrap{max-width:1000px;margin:auto;padding:28px 18px 60px}.space-wrap h1{font:400 36px Georgia,serif}.space-lead{white-space:pre-wrap;line-height:1.8;color:#6b6258}.spaces-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.space-card{color:inherit;text-decoration:none}.space-card img{width:100%;aspect-ratio:4/3;object-fit:cover}.space-card h2{font:400 23px Georgia,serif}.space-photo{position:relative}.space-photo>img{display:block;width:100%;height:auto}.space-spot{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;background:#ffffffa8;border:3px solid white;border-radius:50%;box-shadow:0 0 0 4px #ffffff50}.space-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.space-product{padding:12px;background:#f7f5f0;color:inherit;text-decoration:none;scroll-margin-top:100px}.space-product img{width:100%;aspect-ratio:1;object-fit:contain}.space-product strong,.space-product span{display:block;margin-top:8px}.space-top{display:flex;gap:20px;align-items:center;padding:16px;flex-wrap:wrap}.space-top a{color:inherit}@media(max-width:600px){.spaces-grid{grid-template-columns:1fr}.space-wrap h1{font-size:28px}.space-products{gap:10px}}
-</style><header><div class="bar space-top"><a href="/en/">Collection de Maman</a><a href="/en/inspiration.html">Space Inspiration</a></div></header><main class="space-wrap"><h1>Space Inspiration</h1><p class="space-lead">Thoughtful spaces, timeless pieces. Explore interiors styled with our vintage and antique finds.</p><div class="spaces-grid"><a class="space-card" href="/en/inspiration/scene-mxfzkp6l.html" data-scene-id="scene-mxfzkp6l"><img loading="lazy" src="https://collectiondemaman-images-2026.oss-cn-hongkong.aliyuncs.com/detail/scenes/fe626e1ff55e7348ac41f2a4ccf1a81e0e2b44ae917e5f58f2367513b6d8ae44.jpg" alt="A Vintage Aesthetic in Mist Blue and Antique Gold"><h2>A Vintage Aesthetic in Mist Blue and Antique Gold</h2><p class="space-lead">Selections for this space:
-· French vintage brass mirror wall sconce
-· French vintage academic-style oil portrait of a young woman
-· French vintage sideboard storage cabinet
-· French vintage angel lace table lamp</p></a><a class="space-card" href="/en/inspiration/scene-mxf5pt0q.html" data-scene-id="scene-mxf5pt0q"><img loading="lazy" src="https://collectiondemaman-images-2026.oss-cn-hongkong.aliyuncs.com/detail/scenes/ecf436a985078fc883cd8deef9ae4a2ca4d134fc1a6c204d78c4a7d55fe1032e.jpg" alt="Italian Vintage Chandelier | Add a Touch of Romance to a Retro Home"><h2>Italian Vintage Chandelier | Add a Touch of Romance to a Retro Home</h2><p class="space-lead">A heavy solid-wood dining table and deep-brown vintage wooden chairs, paired with cream-white walls and a dining sideboard, establish a simple, grounded tone for the space.
-
-The addition of a pink petal-glass chandelier gently breaks the visual weight of the old wood furniture.
-
-Translucent glass, flowing curves, and soft warm light lend a hint of French romance to the unadorned country dining room.
-
-A pastoral shepherd landscape on the wall continues the room’s rural mood; its low-saturation colors naturally echo the aged wood, understated yet adding another layer of story to the space.
-
-Vintage pieces need not be confined to a single style. The contrast between rough and refined, rustic and romantic, often makes for a timeless, characterful home.
-
-Collection de Maman</p></a><a class="space-card" href="/en/inspiration/french-dining.html" data-scene-id="french-dining"><img loading="lazy" src="https://collectiondemaman-images-2026.oss-cn-hongkong.aliyuncs.com/detail/scenes/93c440987f5b246782020ce0ea527d5b9ff4fd69912d0b508aee4824d8fd4787.jpg" alt="French Vintage Dining Room"><h2>French Vintage Dining Room</h2><p class="space-lead">An old wooden table, a few vintage chairs, and a gentle lamp.</p></a></div></main>
+.space-top{display:flex;gap:20px;align-items:center;padding:16px;flex-wrap:wrap}
+.space-list{max-width:1000px;margin:0 auto;padding:clamp(28px,6vw,70px) clamp(16px,4vw,36px) 48px}
+.space-list h1,.space-card h2{color:#111;font-family:Georgia,"Times New Roman",serif;font-weight:400;overflow-wrap:anywhere}
+.space-list h1{margin:0 0 12px;font-size:clamp(28px,4.4vw,44px);line-height:1.08}
+.space-list-intro{margin:0 0 30px;color:#444;font-size:15px;line-height:1.6}
+.spaces-grid{border-top:1px solid #ddd}
+.space-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;padding:24px 0;border-bottom:1px solid #ddd}
+.space-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f5f5f5}
+.space-card-copy{min-width:0}
+.space-card h2{margin:0 0 10px;font-size:clamp(22px,2.4vw,28px);line-height:1.15}
+.space-card:hover h2,.space-card:focus-visible h2{text-decoration:underline;text-underline-offset:.15em}
+.space-excerpt{margin:0;color:#444;font-size:15px;line-height:1.45;overflow-wrap:anywhere;overflow:hidden;max-height:2.9em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media(max-width:600px){
+  .space-list-intro{margin-bottom:20px}
+  .space-card{grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:start;gap:12px;padding:14px 0}
+  .space-card img{aspect-ratio:1}
+  .space-card h2{font-size:clamp(16px,4vw,20px);margin-bottom:5px}
+  .space-excerpt{font-size:13px}
+}
+</style><header><div class="bar space-top"><a href="/en/">Collection de Maman</a><a href="/en/inspiration.html">Space Inspiration</a></div></header><main class="space-list"><h1>Space Inspiration</h1><p class="space-list-intro">Thoughtful spaces, timeless pieces. Explore interiors styled with our vintage and antique finds.</p><div class="spaces-grid"><a class="space-card" href="/en/inspiration/scene-mxfzkp6l.html" data-scene-id="scene-mxfzkp6l"><img loading="lazy" decoding="async" src="https://collectiondemaman-images-2026.oss-cn-hongkong.aliyuncs.com/detail/scenes/fe626e1ff55e7348ac41f2a4ccf1a81e0e2b44ae917e5f58f2367513b6d8ae44.jpg" alt=""><div class="space-card-copy"><h2>A Vintage Aesthetic in Mist Blue and Antique Gold</h2><p class="space-excerpt">Selections for this space: · French vintage brass mirror wall sconce · French vintage academic-style oil portrait of a young woman · French vintage sideboard storage cabinet · French vintage angel lace table lamp</p></div></a><a class="space-card" href="/en/inspiration/scene-mxf5pt0q.html" data-scene-id="scene-mxf5pt0q"><img loading="lazy" decoding="async" src="https://collectiondemaman-images-2026.oss-cn-hongkong.aliyuncs.com/detail/scenes/ecf436a985078fc883cd8deef9ae4a2ca4d134fc1a6c204d78c4a7d55fe1032e.jpg" alt=""><div class="space-card-copy"><h2>Italian Vintage Chandelier | Add a Touch of Romance to a Retro Home</h2><p class="space-excerpt">A heavy solid-wood dining table and deep-brown vintage wooden chairs, paired with cream-white walls and a dining sideboard, establish a simple, grounded tone for the space. The addition of a pink petal-glass chandelier gently breaks the visual weight of the old wood furniture. Translucent glass, flowing curves, and soft warm light lend a hint of French romance to the unadorned country dining room. A pastoral shepherd landscape on the wall continues the room’s rural mood; its low-saturation colors naturally echo the aged wood, understated yet adding another layer of story to the space. Vintage pieces need not be confined to a single style. The contrast between rough and refined, rustic and romantic, often makes for a timeless, characterful home. Collection de Maman</p></div></a><a class="space-card" href="/en/inspiration/french-dining.html" data-scene-id="french-dining"><img loading="lazy" decoding="async" src="https://collectiondemaman-images-2026.oss-cn-hongkong.aliyuncs.com/detail/scenes/93c440987f5b246782020ce0ea527d5b9ff4fd69912d0b508aee4824d8fd4787.jpg" alt=""><div class="space-card-copy"><h2>French Vintage Dining Room</h2><p class="space-excerpt">An old wooden table, a few vintage chairs, and a gentle lamp.</p></div></a></div></main>
 <footer style="max-width:72rem;margin:2rem auto;padding:1rem 1.25rem;border-top:1px solid #ccc">
 <nav aria-label="Site information">
   <a href="/en/">Catalogue</a> · <a href="/en/inspiration.html">Space Inspiration</a> · <a href="https://stay.collectiondemaman.com/">Stay in Paris</a> · <a href="/en/about.html">About &amp; ordering</a> ·
