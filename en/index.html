@@ -236,6 +236,7 @@ body.catalogue-editorial{background:#ffffff;color:#302b25;--border:#eeeeee;--mut
 </script>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.collectiondemaman.com/en/index.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M47%2013v13h-2c-2-8-7-12-13-12-9%200-15%207-15%2018s6%2018%2015%2018c6%200%2011-3%2015-9l2%201c-4%208-10%2012-19%2012C17%2054%209%2045%209%2032s9-22%2022-22c5%200%209%201%2013%204l1-2z%22%2F%3E%3C%2Fsvg%3E">
 </head>
 <body class="catalogue-editorial">
 <header class="catalogue-home-header">
@@ -245,7 +246,7 @@ body.catalogue-editorial{background:#ffffff;color:#302b25;--border:#eeeeee;--mut
     <input id="q" type="search" placeholder="Search the collection" aria-label="Search the collection" />
   </div>
 </header>
-<dialog id="homeMenu" aria-label="Catalogue menu"><button type="button" onclick="this.closest('dialog').close()" aria-label="Close">×</button>
+<dialog id="homeMenu" aria-label="Catalogue menu" closedby="any" onclick="if (!('closedBy' in this) && event.target === this) { const bounds = this.getBoundingClientRect(); if (event.clientX &lt; bounds.left || event.clientX &gt;= bounds.right || event.clientY &lt; bounds.top || event.clientY &gt;= bounds.bottom) this.close(); }"><button type="button" onclick="this.closest('dialog').close()" aria-label="Close">×</button>
 <nav><details id="menuCatalogue"><summary>Catalogue <span class="menu-chevron" aria-hidden="true"></span></summary><div id="menuCategories"></div></details>
 <a href="/en/inspiration.html">Space Inspiration</a><a href="/en/favorites.html">Wishlist</a><hr><a href="/en/about.html">About Us</a><a href="https://stay.collectiondemaman.com/">Stay in Paris</a></nav>
 <section id="menuConnect" aria-label="Contact us"><div class="connect-label">CONNECT WITH US</div><div class="connect-icons">
