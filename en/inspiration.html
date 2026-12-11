@@ -224,6 +224,12 @@ body:has(.space-header){background:#fbf7f0;color:#29211c}
 .space-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 0;color:#51463d}
 .space-wrap h1{text-align:center;font-style:italic;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:12px 0 20px}
 .space-photo img{display:block;width:100%;height:auto;border-radius:12px}
+.space-photo{position:relative}
+.space-spot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border:1px solid #bbb;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:20px/1 Arial,sans-serif;text-decoration:none;box-shadow:0 1px 5px #0005;z-index:2}
+.space-spot:hover,.space-spot:focus-visible{z-index:3;outline:2px solid #111;outline-offset:2px}
+.space-spot-label{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:180px;padding:7px 9px;background:#fff;color:#111;font:12px/1.4 Arial,sans-serif;box-shadow:0 2px 8px #0003;pointer-events:none}
+.space-spot:hover .space-spot-label,.space-spot:focus-visible .space-spot-label{display:block}
+@media(max-width:767px){.space-spot{width:30px;height:30px}.space-spot-label{display:none!important}}
 .space-lead{white-space:pre-wrap;line-height:1.65;font-size:16px;margin:18px 0 28px;color:#40362e}
 .space-section-title{display:flex;align-items:center;gap:14px;font-size:clamp(23px,3vw,30px);margin:28px 0 16px}.space-section-title:after{content:'';height:1px;background:#cdbba6;flex:1}
 .space-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
