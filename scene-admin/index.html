@@ -1,8 +1,16 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>空间灵感管理 · 布丁妈</title><link rel="stylesheet" href="/scene-admin/style.css"><script defer src="/scene-admin/admin.js"></script></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>空间灵感管理 · 布丁妈</title><link rel="stylesheet" href="/scene-admin/style.css?v=2"><script defer src="/scene-admin/admin.js?v=2"></script></head><body>
 <header><div><small>COLLECTION DE MAMAN</small><h1>空间灵感管理</h1></div><button id="logout" hidden class="secondary">退出</button></header>
 <p id="message" role="status" aria-live="polite"></p>
 <p id="entry-notice" class="hint">正在打开管理页面…</p>
-<main id="app" hidden><div class="row"><button id="initialize" hidden>初始化场景草稿</button><button id="new">新增场景</button><button id="reload" class="secondary">刷新</button><button id="export" class="secondary">导出文字备份</button></div><p class="hint">保存草稿不会公开。点击“发布”后顾客才能看到；撤回后场景停止展示。请收藏你的专属管理链接，不要发给客人。</p><div id="list"></div>
+<main id="app" hidden>
+<form id="quick-draft">
+ <h2>新增场景</h2>
+ <label id="quick-drop" for="quick-photo"><strong id="quick-photo-name">拖入或选择一张场景图</strong><input id="quick-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+ <label for="quick-products">商品 ID<textarea id="quick-products" rows="2" required aria-describedby="quick-hint"></textarea></label>
+ <p id="quick-hint" class="hint">多个 ID 用空格、逗号或换行分隔。生成后自动保存草稿。</p>
+ <button type="submit">生成草稿</button>
+</form>
+<div class="row"><button id="initialize" hidden>初始化场景草稿</button><button id="new" class="secondary">手动新增</button><button id="reload" class="secondary">刷新</button><button id="export" class="secondary">导出文字备份</button></div><p class="hint">点击“发布”后顾客才能看到；撤回后场景停止展示。</p><div id="list"></div>
 <section id="editor" hidden><h2>编辑场景</h2><form id="scene-form"><label>场景编号（创建后固定）<input id="scene-id" required pattern="[a-z0-9][a-z0-9-]{0,31}" maxlength="32"></label><label>场景名称<input id="title" required maxlength="60"></label><label>简介<textarea id="description" maxlength="1000" rows="3"></textarea></label><label>上传图片（JPG、PNG 或 WebP，最大 10MB）<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="hint">图片会在手机上缩小并转成 JPEG，去除原始定位等信息。选中热点后可搜索并绑定商品；拖动圆点调整位置，也可输入百分比。</p>
 <div id="canvas" class="canvas" hidden><img id="scene-image" alt="场景预览，点击图片添加热点"><div id="dots"></div></div><label>搜索商品<input id="search" type="search" placeholder="商品编号或名称" autocomplete="off"></label><div id="results"></div><p id="selected" class="hint"></p><div id="hotspots"></div><div class="row"><button id="save" type="submit">保存草稿</button><button id="cancel" type="button" class="secondary">关闭编辑</button></div></form></section></main>
 <dialog id="preview"><button id="close-preview" class="secondary">关闭预览</button><h2 id="preview-title"></h2><p id="preview-description"></p><div class="canvas"><img id="preview-image" alt="场景预览"><div id="preview-dots"></div></div></dialog>
