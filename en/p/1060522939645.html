@@ -237,7 +237,7 @@
     <section class="product-info">
       <h1 class="product-title">Vintage French Henriot Quimper Hand-Painted Lidded Sugar Bowl</h1>
       <div class="hint product-id">Item ID: <span id="pid_text">1060522939645</span></div>
-      <div class="row" style="margin-top:10px;"><div class="p">€49</div></div>
+      <div class="row" style="margin-top:10px;"><div class="p">€47</div></div>
 
       <div id="instagramBrowserNote" class="instagram-browser-note">
         Like this item? Tap the Share icon below to ask about availability and shipping.
@@ -493,6 +493,20 @@ read();new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes
 fetch('/en/favorites-catalogue.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(items=>{if(!Array.isArray(items))throw Error('Invalid catalogue');items.forEach(x=>catalogue.set(String(x.pid),x));ready=true;enhance();}).catch(()=>{if(host)host.textContent='Availability could not be loaded. Please reload this page to try again. Your saved favorites are kept.';message('Current availability could not be checked. Batch enquiries are disabled until you reload successfully.');});
 })();
 </script>
-
+<style>
+.fx-control{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.fx-control select{font:inherit;color:#333;background:#fff;border:1px solid #ddd;border-radius:4px;padding:7px;max-width:100%}.fx-mobile{display:none}.fx-note{font-size:11px;color:#777;white-space:normal}.fx-desktop{position:fixed;right:12px;bottom:16px;z-index:20;background:white;padding:6px;border:1px solid #eee;border-radius:5px}.fx-top{position:static;border:0;padding:0;justify-self:end}@media(max-width:768px){body:has(#homeMenu) .fx-desktop{display:none} .fx-mobile{display:flex;margin:14px 0}.fx-desktop{bottom:12px;right:8px}}
+</style><script>
+(()=>{'use strict';
+const key='cdm_currency_v1', rateKey='cdm_fx_rates_v1', codes=['EUR','USD','GBP','CAD','AUD','CHF'], symbols={EUR:'€',USD:'$',GBP:'£',CAD:'C$',AUD:'A$',CHF:'CHF'};
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let currency=codes.includes(read(key))?read(key):'EUR', rates={EUR:1}, cached=null;
+try{cached=JSON.parse(read(rateKey)||'null');if(cached&&codes.slice(1).every(c=>Number.isFinite(cached.rates[c])&&cached.rates[c]>0))rates={EUR:1,...cached.rates};else cached=null}catch(e){cached=null}
+const controls=[];function makeControl(cls){const label=document.createElement('label');label.className='fx-control '+cls;const caption=document.createElement('span');caption.textContent='Currency';const select=document.createElement('select');select.setAttribute('aria-label','Display currency');for(const c of codes){const o=document.createElement('option');o.value=c;o.textContent=c+' '+symbols[c];select.append(o)}label.append(caption,select);const note=document.createElement('span');note.className='fx-note';note.setAttribute('aria-live','polite');label.append(note);controls.push({select,note});select.onchange=()=>{currency=select.value;save(key,currency);update()};return label}
+const bar=document.querySelector('.catalogue-home-header .bar');const desktop=makeControl('fx-desktop');if(bar){desktop.classList.add('fx-top');bar.append(desktop)}else document.body.append(desktop);const menu=document.querySelector('#homeMenu nav');if(menu)menu.append(makeControl('fx-mobile'));
+function update(){const available=Number.isFinite(rates[currency])&&rates[currency]>0;for(const {select,note} of controls){select.value=currency;note.textContent=currency==='EUR'?'':!available?'Rate unavailable · EUR':cached&&Date.now()-cached.time>86400000?'Approx. · saved rate':'Approx.';}
+for(const el of document.querySelectorAll('.card .p,.product-layout .p,.space-product > span')){if(!el.dataset.fxEur){const match=el.textContent.trim().match(/^€\s*([\d,]+(?:\.\d+)?)$/);if(!match)continue;el.dataset.fxEur=match[1].replace(/,/g,'')}const n=Number(el.dataset.fxEur);if(!Number.isFinite(n))continue;const c=available?currency:'EUR';const text=c==='EUR'?'€'+n.toLocaleString('en-US'):new Intl.NumberFormat('en-US',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:0,minimumFractionDigits:0}).format(Math.round(n*rates[c]));if(el.textContent!==text)el.textContent=text;}}
+let queued=false;new MutationObserver(records=>{if(!records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1)))return;if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update()})}}).observe(document.body,{childList:true,subtree:true});update();
+if(!cached||Date.now()-cached.time>86400000){fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CAD,AUD,CHF').then(r=>{if(!r.ok)throw Error('FX');return r.json()}).then(data=>{if(!codes.slice(1).every(c=>Number.isFinite(data.rates[c])&&data.rates[c]>0))throw Error('FX');rates={EUR:1,...data.rates};cached={time:Date.now(),rates:data.rates,date:data.date};save(rateKey,JSON.stringify(cached));update()}).catch(()=>update())}
+})();</script>
 </body>
 </html>
