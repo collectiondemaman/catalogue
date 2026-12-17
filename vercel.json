@@ -572,6 +572,16 @@
       "statusCode": 302
     },
     {
+      "source": "/en/p/1013636258309.html",
+      "destination": "/en/index.html",
+      "statusCode": 302
+    },
+    {
+      "source": "/en/p/1013653159039.html",
+      "destination": "/en/index.html",
+      "statusCode": 302
+    },
+    {
       "source": "/en/p/1013655150257.html",
       "destination": "/en/index.html",
       "statusCode": 302
@@ -633,6 +643,11 @@
     },
     {
       "source": "/en/p/1014270357390.html",
+      "destination": "/en/index.html",
+      "statusCode": 302
+    },
+    {
+      "source": "/en/p/1014330650853.html",
       "destination": "/en/index.html",
       "statusCode": 302
     },
@@ -733,6 +748,11 @@
     },
     {
       "source": "/en/p/1015455597970.html",
+      "destination": "/en/index.html",
+      "statusCode": 302
+    },
+    {
+      "source": "/en/p/1015496337137.html",
       "destination": "/en/index.html",
       "statusCode": 302
     },
