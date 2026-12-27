@@ -436,10 +436,12 @@ if (toolbar && favoriteLink) {
   function placeHeaderActions() {
     toolbar.classList.toggle('has-inline-favorites', desktop.matches);
     links.forEach((link, index) => {
-      // On the catalogue homepage, favorites shares the second row with search.
+      // On the catalogue homepage, preserve the responsive currency/search action group.
       // Other pages retain the original favorites positioning behavior.
-      if (desktop.matches || ((catalogueHome || toolbar.closest('header')?.classList.contains('detail-header')) && link === favoriteLink)) toolbar.append(link);
-      else markers[index].after(link);
+      if (desktop.matches || ((catalogueHome || toolbar.closest('header')?.classList.contains('detail-header')) && link === favoriteLink)) {
+        const actionGroup = catalogueHome && link === favoriteLink && toolbar.querySelector('.fx-header-actions');
+        (actionGroup || toolbar).append(link);
+      } else markers[index].after(link);
     });
   }
   placeHeaderActions();
@@ -472,16 +474,47 @@ fetch('/en/favorites-catalogue.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw
 })();
 </script>
 <style>
-.fx-control{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.fx-control select{font:inherit;color:#333;background:#fff;border:1px solid #ddd;border-radius:4px;padding:7px;max-width:100%}.fx-mobile{display:none}.fx-note{font-size:11px;color:#777;white-space:normal}.fx-desktop{position:fixed;right:12px;bottom:16px;z-index:20;background:white;padding:6px;border:1px solid #eee;border-radius:5px}.fx-top{position:static;border:0;padding:0;justify-self:end}@media(max-width:768px){body:has(#homeMenu) .fx-desktop{display:none} .fx-mobile{display:flex;margin:14px 0}.fx-desktop{bottom:12px;right:8px}}
+/* Currency layout: one shared selector; desktop inline, mobile beside search. */
+.fx-control{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;position:relative}
+.fx-control select{font:inherit;color:#222;background:transparent;border:0;border-radius:0;padding:8px 2px;box-sizing:border-box;cursor:pointer;min-height:36px}
+.fx-control select:focus-visible{outline:1px solid #777;outline-offset:2px}
+.fx-note{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fx-desktop{position:fixed;right:12px;bottom:16px;z-index:20;background:white;padding:2px 6px}
+.fx-top{position:static;background:transparent;padding:0;justify-self:end}
+.fx-top select{width:80px;flex:none}
+header.catalogue-home-header .bar.fx-header-ready{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center;gap:12px!important;padding:12px 20px!important}
+header.catalogue-home-header .bar.fx-header-ready .brand-block{grid-column:2!important;grid-row:1!important;min-width:0;text-align:center}
+header.catalogue-home-header .bar.fx-header-ready .menu-toggle{grid-column:1;grid-row:1}
+header.catalogue-home-header .bar.fx-header-ready .fx-header-actions{grid-column:3;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:10px;min-width:0}
+header.catalogue-home-header .bar.fx-header-ready #q{flex:1 1 0;min-width:0;width:100%;max-width:320px;box-sizing:border-box;margin:0}
+header.catalogue-home-header .bar.fx-header-ready .fav-link{flex:0 0 auto;min-width:32px;min-height:36px!important;white-space:nowrap;margin:0}
+@media(max-width:820px){
+  header.catalogue-home-header .bar.fx-header-ready{grid-template-columns:40px minmax(0,1fr) 40px!important;padding:12px!important;gap:8px!important}
+  header.catalogue-home-header .bar.fx-header-ready .fx-header-actions{display:contents}
+  header.catalogue-home-header .bar.fx-header-ready #q{grid-column:1/-1!important;grid-row:2!important;width:calc(100% - 88px)!important;max-width:none;justify-self:start}
+  header.catalogue-home-header .bar.fx-header-ready .fx-top{grid-column:3;grid-row:2;justify-self:end;align-self:center}
+  header.catalogue-home-header .bar.fx-header-ready .fx-top select{min-height:44px;font-size:13px;width:80px}
+  header.catalogue-home-header .bar.fx-header-ready .fav-link{grid-column:3!important;grid-row:1!important;justify-self:center;min-width:0!important;min-height:36px!important}
+  .fx-desktop{bottom:12px;right:8px}
+}
 </style><script>
 (()=>{'use strict';
 const key='cdm_currency_v1', rateKey='cdm_fx_rates_v1', codes=['EUR','USD','GBP','CAD','AUD','CHF'], symbols={EUR:'€',USD:'$',GBP:'£',CAD:'C$',AUD:'A$',CHF:'CHF'};
 function read(k){try{return localStorage.getItem(k)}catch(e){return null}}function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let currency=codes.includes(read(key))?read(key):'EUR', rates={EUR:1}, cached=null;
 try{cached=JSON.parse(read(rateKey)||'null');if(cached&&codes.slice(1).every(c=>Number.isFinite(cached.rates[c])&&cached.rates[c]>0))rates={EUR:1,...cached.rates};else cached=null}catch(e){cached=null}
-const controls=[];function makeControl(cls){const label=document.createElement('label');label.className='fx-control '+cls;const caption=document.createElement('span');caption.textContent='Currency';const select=document.createElement('select');select.setAttribute('aria-label','Display currency');for(const c of codes){const o=document.createElement('option');o.value=c;o.textContent=c+' '+symbols[c];select.append(o)}label.append(caption,select);const note=document.createElement('span');note.className='fx-note';note.setAttribute('aria-live','polite');label.append(note);controls.push({select,note});select.onchange=()=>{currency=select.value;save(key,currency);update()};return label}
-const bar=document.querySelector('.catalogue-home-header .bar');const desktop=makeControl('fx-desktop');if(bar){desktop.classList.add('fx-top');bar.append(desktop)}else document.body.append(desktop);const menu=document.querySelector('#homeMenu nav');if(menu)menu.append(makeControl('fx-mobile'));
-function update(){const available=Number.isFinite(rates[currency])&&rates[currency]>0;for(const {select,note} of controls){select.value=currency;note.textContent=currency==='EUR'?'':!available?'Rate unavailable · EUR':cached&&Date.now()-cached.time>86400000?'Approx. · saved rate':'Approx.';}
+const controls=[];function makeControl(cls){const label=document.createElement('label');label.className='fx-control '+cls;const select=document.createElement('select');select.setAttribute('aria-label','Display currency');for(const c of codes){const o=document.createElement('option');o.value=c;o.textContent=c+' '+symbols[c];select.append(o)}label.append(select);const note=document.createElement('span');note.className='fx-note';note.setAttribute('aria-live','polite');label.append(note);controls.push({select,note});select.onchange=()=>{currency=select.value;save(key,currency);update()};return label}
+const bar=document.querySelector('.catalogue-home-header .bar');
+const search=bar?.querySelector('#q');
+if(bar&&search){
+  const group=document.createElement('div');group.className='fx-header-actions';
+  const selector=makeControl('fx-top');
+  const favorite=bar.querySelector('.fav-link');
+  group.append(search,selector);
+  if(favorite)group.append(favorite);
+  bar.append(group);bar.classList.add('fx-header-ready');
+}else document.body.append(makeControl('fx-desktop'));
+function update(){const available=Number.isFinite(rates[currency])&&rates[currency]>0;for(const {select,note} of controls){select.value=currency;note.textContent=currency==='EUR'?'':!available?'Rate unavailable · EUR':cached&&Date.now()-cached.time>86400000?'Approx. · saved rate':'Approx.';select.title=note.textContent||'Display currency';}
 for(const el of document.querySelectorAll('.card .p,.product-layout .p,.space-product > span')){if(!el.dataset.fxEur){const match=el.textContent.trim().match(/^€\s*([\d,]+(?:\.\d+)?)$/);if(!match)continue;el.dataset.fxEur=match[1].replace(/,/g,'')}const n=Number(el.dataset.fxEur);if(!Number.isFinite(n))continue;const c=available?currency:'EUR';const text=c==='EUR'?'€'+n.toLocaleString('en-US'):new Intl.NumberFormat('en-US',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:0,minimumFractionDigits:0}).format(Math.round(n*rates[c]));if(el.textContent!==text)el.textContent=text;}}
 let queued=false;new MutationObserver(records=>{if(!records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1)))return;if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update()})}}).observe(document.body,{childList:true,subtree:true});update();
 if(!cached||Date.now()-cached.time>86400000){fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CAD,AUD,CHF').then(r=>{if(!r.ok)throw Error('FX');return r.json()}).then(data=>{if(!codes.slice(1).every(c=>Number.isFinite(data.rates[c])&&data.rates[c]>0))throw Error('FX');rates={EUR:1,...data.rates};cached={time:Date.now(),rates:data.rates,date:data.date};save(rateKey,JSON.stringify(cached));update()}).catch(()=>update())}
